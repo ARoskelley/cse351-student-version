@@ -1,7 +1,7 @@
 """
 Course: CSE 351, week 10
 File: functions.py
-Author: <your name>
+Author: Aiden Roskelley
 
 Instructions:
 
@@ -61,6 +61,11 @@ Extra (Optional) 10% Bonus to speed up part 3
 
 Part 3 uses the breadth-first queue, but limits the thread pool to five so
 the server never has more than five active requests.
+
+Score justification
+
+I'd say that the code qualifies as a 4 because it is well organized, and the functions are well documented. 
+The functions are fairly well optimized, and the code is easy to read.  The code is also well tested, and I had no issues between my laptop and my Ryzen 9 desktop.  
 
 """
 from common import *
