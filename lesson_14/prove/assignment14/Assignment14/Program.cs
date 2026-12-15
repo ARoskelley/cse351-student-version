@@ -56,12 +56,16 @@ class Program
         Logger.Write("".PadRight(45, '#'));
         
         var data = await Solve.GetDataFromServerAsync($"{Solve.TopApiUrl}");
-        long start_id = (long)data["start_family_id"];
+        if (!long.TryParse(data["start_family_id"]?.ToString(), out long start_id) ||
+            start_id == 0)
+        {
+            throw new InvalidOperationException("The server did not return a valid starting family ID.");
+        }
         
         try
         {
             // File.ReadLines reads the file line by line without loading it all into memory.
-            foreach (string line in File.ReadLines("runs.txt"))
+            foreach (string line in File.ReadLines(Path.Combine(projectRoot, "runs.txt")))
             {
                 string[] parts = line.Split(',');
 

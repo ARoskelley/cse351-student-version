@@ -24,24 +24,12 @@ public class Tree
 
     public void AddPerson(Person person)
     {
-        if (_people.ContainsKey(person.Id))
-        {
-            Console.WriteLine($"ERROR: Person with ID = {person.Id} already exists in the tree.");
-            return;
-        }
-
-        _people[person.Id] = person;
+        _people.TryAdd(person.Id, person);
     }
 
     public void AddFamily(Family family)
     {
-        if (_families.ContainsKey(family.Id))
-        {
-            Console.WriteLine($"ERROR: Family with ID = {family.Id} already exists in the tree.");
-            return;
-        }
-
-        _families[family.Id] = family;
+        _families.TryAdd(family.Id, family);
     }
 
     public Person? GetPerson(long id)
